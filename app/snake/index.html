@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=600, height=600, initial-scale=1.0, user-scalable=no">
+  <title>Snake</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="wrap">
+    <div class="crt-shade" aria-hidden="true"></div>
+    <header class="hud">
+      <span id="score">0</span>
+      <span class="hud-title">SNAKE</span>
+      <span id="hi">HI 0</span>
+    </header>
+    <canvas id="field" width="560" height="480" tabindex="0" aria-label="Grid: Arrow keys steer. Avoid walls and your tail."></canvas>
+    <p id="hint" class="hint">↑↓←→ steer · Eat · Walls &amp; tail = game over · Esc pause</p>
+    <div id="overlay" class="overlay hidden">
+      <p id="overlay-msg" class="overlay-msg"></p>
+      <button type="button" id="overlay-btn" class="focusable btn">Play</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

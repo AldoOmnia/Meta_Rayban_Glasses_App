@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=600, height=600, initial-scale=1.0, user-scalable=no">
+  <title>Pong</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="wrap">
+    <header class="hud">
+      <span id="score-you">0</span>
+      <span class="hud-title">Pong</span>
+      <span id="score-ai">0</span>
+    </header>
+    <canvas id="court" width="560" height="480" tabindex="0" aria-label="Playfield: Arrow Up and Arrow Down move your paddle"></canvas>
+    <p id="hint" class="hint">↑ ↓ move · First to 7 · Esc pause</p>
+    <div id="overlay" class="overlay hidden">
+      <p id="overlay-msg" class="overlay-msg"></p>
+      <button type="button" id="overlay-btn" class="focusable btn">Play</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

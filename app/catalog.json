@@ -4,25 +4,47 @@
   "apps": [
     {
       "id": "built-in-starter",
-      "name": "Ray-Ban Starter (built-in)",
-      "description": "Two-screen welcome flow bundled with this hub.",
+      "name": "Welcome & tips",
+      "description": "Shortcuts · Meta AI · HTTPS",
+      "launchHint": "Launch: Enter · in hub",
       "kind": "internal",
       "internalScreen": "starter-home"
     },
     {
       "id": "built-in-sensors",
       "name": "Sensors & display lab",
-      "description": "IMU, heading/level UI, GPS from paired phone, viewport stats.",
+      "description": "IMU · heading · GPS · screen stats",
+      "launchHint": "Launch: Enter · in hub",
       "kind": "internal",
       "internalScreen": "demo"
     },
     {
-      "id": "placeholder-external",
-      "name": "External app (example)",
-      "description": "Replace URL after deploy; add each HTTPS web app in Meta AI separately.",
+      "id": "built-in-visual-lab",
+      "name": "3D-style loaders",
+      "description": "CSS/SVG motion · no GL",
+      "launchHint": "Launch: Enter · in hub",
+      "kind": "internal",
+      "internalScreen": "visual-lab"
+    },
+    {
+      "id": "pong",
+      "name": "Pong",
+      "description": "You vs AI · ↑↓ · first to 7",
+      "launchHint": "Launch: Meta AI → Web apps → Pong",
       "kind": "external",
-      "url": "https://example.com",
-      "setupNote": "Meta AI → Devices → Display Glasses → Web apps → Add web app"
+      "path": "/pong/index.html",
+      "setupNote": "Meta AI → Devices → glasses → Web apps → Add → paste URL below.",
+      "launchDetail": "Then: Meta AI → Web apps → tap Pong. This hub cannot open other saved apps."
+    },
+    {
+      "id": "snake",
+      "name": "Snake",
+      "description": "CRT vibe · ↑↓←→ · walls & tail",
+      "launchHint": "Launch: Meta AI → Web apps → Snake",
+      "kind": "external",
+      "path": "/snake/index.html",
+      "setupNote": "Meta AI → Devices → glasses → Web apps → Add → paste URL below.",
+      "launchDetail": "Then: Meta AI → Web apps → tap Snake. Same host as hub—add this path if needed."
     }
   ]
 }

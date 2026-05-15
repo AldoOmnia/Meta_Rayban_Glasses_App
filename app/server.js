@@ -16,6 +16,21 @@ var mimeTypes = {
   '.svg': 'image/svg+xml',
 };
 
+function sendFile(res, filePath) {
+  var ext = path.extname(filePath);
+  var contentType = mimeTypes[ext] || 'application/octet-stream';
+
+  fs.readFile(filePath, function(err, content) {
+    if (err) {
+      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end('<h1>404 Not Found</h1>');
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': contentType });
+    res.end(content);
+  });
+}
+
 var server = http.createServer(function(req, res) {
   var raw = decodeURIComponent(req.url.split('?')[0]);
   var rel = raw === '/' ? 'index.html' : raw.replace(/^\//, '');
@@ -31,17 +46,12 @@ var server = http.createServer(function(req, res) {
     return;
   }
 
-  var ext = path.extname(filePath);
-  var contentType = mimeTypes[ext] || 'application/octet-stream';
-
-  fs.readFile(filePath, function(err, content) {
-    if (err) {
-      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-      res.end('<h1>404 Not Found</h1>');
+  fs.stat(filePath, function(err, st) {
+    if (!err && st.isDirectory()) {
+      sendFile(res, path.join(filePath, 'index.html'));
       return;
     }
-    res.writeHead(200, { 'Content-Type': contentType });
-    res.end(content);
+    sendFile(res, filePath);
   });
 });
 

@@ -411,6 +411,7 @@
     var apps = data.apps || [];
 
     apps.forEach(function(entry, index) {
+      var launchLine = catalogListLaunchLine(entry);
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'list-item focusable';
@@ -423,6 +424,7 @@
         '<span class="list-item-content">' +
         '<span class="list-item-title">' + escapeHtml(entry.name) + '</span>' +
         '<span class="list-item-meta">' + escapeHtml(entry.description || '') + '</span>' +
+        '<span class="list-item-launch">' + escapeHtml(launchLine) + '</span>' +
         '</span>';
       listEl.appendChild(btn);
     });
@@ -448,6 +450,43 @@
       });
   }
 
+  function goToHubRoot() {
+    state.screenHistory = [];
+    navigateTo('hub', { addToHistory: false });
+  }
+
+  function catalogListLaunchLine(entry) {
+    if (entry.launchHint && String(entry.launchHint).trim()) {
+      return String(entry.launchHint).trim();
+    }
+    if (entry.kind === 'internal') {
+      return 'Launch: Enter · runs inside hub';
+    }
+    var n = entry.name || 'App';
+    return 'Launch: Meta AI → Web apps → ' + n;
+  }
+
+  function resolvePublishedUrl(entry) {
+    if (entry.url && /^https:\/\//i.test(String(entry.url).trim())) {
+      return String(entry.url).trim();
+    }
+    if (entry.path) {
+      var p = String(entry.path).trim();
+      if (!p.startsWith('/')) p = '/' + p;
+      var leaf = p.split('/').pop();
+      var looksLikeFile = /\.[a-z0-9]{2,12}$/i.test(leaf);
+      if (!looksLikeFile && !p.endsWith('/')) {
+        p += '/';
+      }
+      var origin = window.location.origin;
+      if (origin && origin.indexOf('http') === 0) {
+        return origin + p;
+      }
+      return 'http://localhost:8765' + p;
+    }
+    return entry.url ? String(entry.url) : '—';
+  }
+
   function openCatalogEntry(index) {
     var catalog = state.data.catalog;
     if (!catalog || !catalog.apps || !catalog.apps[index]) return;
@@ -462,15 +501,36 @@
     var title = document.getElementById('catalog-detail-title');
     var desc = document.getElementById('catalog-detail-desc');
     var urlEl = document.getElementById('catalog-detail-url');
-    var note = document.getElementById('catalog-detail-note');
     if (title) title.textContent = entry.name || 'App';
     if (desc) desc.textContent = entry.description || '';
-    if (urlEl) urlEl.textContent = entry.url || '—';
-    if (note) {
-      note.textContent = entry.setupNote ||
-        'Add this URL as its own web app in Meta AI (each HTTPS origin is one install).';
+    var setupEl = document.getElementById('catalog-detail-setup');
+    var launchEl = document.getElementById('catalog-detail-launch');
+    if (setupEl) {
+      setupEl.textContent = entry.setupNote ||
+        'Meta AI → glasses → Web apps → Add → paste URL below.';
+    }
+    if (launchEl) {
+      launchEl.textContent = entry.launchDetail ||
+        ('Then: Meta AI → Web apps → “' +
+          (entry.name || 'App') +
+          '”. Hub cannot open other apps.');
+    }
+    if (urlEl) urlEl.textContent = resolvePublishedUrl(entry);
+    var openLink = document.getElementById('catalog-detail-open');
+    if (openLink) {
+      openLink.href = resolvePublishedUrl(entry);
     }
     navigateTo('catalog-detail');
+  }
+
+  function replayVisualLabAnimations() {
+    ['.cube', '.orbit-arm', '.prism-solid', '.viz-wire-svg'].forEach(function(sel) {
+      document.querySelectorAll('#visual-lab ' + sel).forEach(function(el) {
+        el.style.animation = 'none';
+        void el.offsetHeight;
+        el.style.animation = '';
+      });
+    });
   }
 
   function handleAction(action, element) {
@@ -500,8 +560,8 @@
       case 'open-starter-detail':
         navigateTo('starter-detail');
         break;
-      case 'demo-toast':
-        showToast('Toast works on glasses too', 'success');
+      case 'open-hub-root':
+        goToHubRoot();
         break;
       case 'start-sensors':
         startMotionSensors();
@@ -515,6 +575,12 @@
         break;
       case 'toggle-simulate':
         toggleSimulate();
+        break;
+      case 'replay-visual-loaders':
+        replayVisualLabAnimations();
+        if (element && element.tagName === 'BUTTON') {
+          showToast('Motion replayed', 'success');
+        }
         break;
       default:
         console.log('[Action]', action);

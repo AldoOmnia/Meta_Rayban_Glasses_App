@@ -17,11 +17,14 @@
         <span class="header-meta" id="hub-status">Loading…</span>
       </header>
       <div class="content content-hub">
-        <p class="text-muted hub-intro">D-pad: arrows + Enter. External apps still use Meta AI → Web apps with each HTTPS URL.</p>
+        <p class="hub-intro hub-catalog-lede"><strong class="text-accent">Catalogue:</strong> Enter = built-ins here · externals = save URL in Meta AI once, open from phone (see row).</p>
+        <p class="text-muted hub-intro hub-intro-sub">↑↓←→ · Enter · <strong>Pong</strong> &amp; <strong>Snake</strong> below.</p>
         <div id="catalog-list" class="list-container hub-list" role="list"></div>
       </div>
-      <nav class="nav-bar">
-        <button type="button" class="nav-item focusable primary" data-action="refresh-catalog">Reload catalog</button>
+      <nav class="nav-bar nav-bar-wrap">
+        <button type="button" class="nav-item focusable" data-action="refresh-catalog">Reload catalog</button>
+        <a class="nav-item focusable primary nav-hotlink" href="pong/index.html">Play Pong</a>
+        <a class="nav-item focusable nav-hotlink" href="snake/index.html">Play Snake</a>
       </nav>
     </div>
 
@@ -31,44 +34,64 @@
         <button type="button" class="back-btn focusable" data-action="back">&#8592;</button>
         <h1 id="catalog-detail-title">App</h1>
       </header>
-      <div class="content">
-        <p class="text-secondary" id="catalog-detail-desc" style="font-size: 15px; line-height: 1.35;"></p>
-        <div class="card">
+      <div class="content catalog-detail-body">
+        <p class="text-secondary catalog-detail-tagline" id="catalog-detail-desc"></p>
+        <div class="card catalog-detail-card focusable" tabindex="0">
+          <div class="card-subtitle">Register once</div>
+          <p class="catalog-detail-block" id="catalog-detail-setup"></p>
+        </div>
+        <div class="card catalog-detail-card focusable" tabindex="0">
+          <div class="card-subtitle">Open on glasses</div>
+          <p class="catalog-detail-block" id="catalog-detail-launch"></p>
+        </div>
+        <div class="card catalog-detail-card focusable" tabindex="0">
           <div class="card-subtitle">HTTPS URL</div>
           <div class="card-value url-value" id="catalog-detail-url">—</div>
         </div>
-        <p class="text-muted" style="font-size: 13px; line-height: 1.35;" id="catalog-detail-note"></p>
+        <a id="catalog-detail-open" class="nav-item focusable primary catalog-open-link" href="#" target="_blank" rel="noopener noreferrer">Open in browser (preview)</a>
       </div>
     </div>
 
-    <!-- Built-in: starter flow -->
+    <!-- Built-in: welcome + tips -->
     <div id="starter-home" class="screen hidden">
       <header class="header">
         <button type="button" class="back-btn focusable" data-action="back">&#8592;</button>
-        <h1>Ray-Ban Starter</h1>
+        <h1>Welcome</h1>
         <span class="header-meta">Built-in</span>
       </header>
       <div class="content">
         <div class="card focusable" tabindex="0" data-action="open-starter-detail">
-          <div class="card-title">Welcome</div>
-          <div class="card-subtitle">600×600 viewport, focus rings, dark additive-friendly UI.</div>
+          <div class="card-title">Web Apps Hub</div>
+          <div class="card-subtitle starter-lead">One install · D-pad = arrows + Enter</div>
         </div>
-        <p class="text-muted" style="font-size: 14px; line-height: 1.4;">Part of this hub install — no second URL.</p>
       </div>
       <nav class="nav-bar">
-        <button type="button" class="nav-item focusable primary" data-action="open-starter-detail">Next</button>
+        <button type="button" class="nav-item focusable primary" data-action="open-starter-detail">Tips</button>
       </nav>
     </div>
 
     <div id="starter-detail" class="screen hidden">
       <header class="header">
         <button type="button" class="back-btn focusable" data-action="back">&#8592;</button>
-        <h1>Detail</h1>
+        <h1>Tips</h1>
       </header>
-      <div class="content">
-        <p class="text-secondary" style="font-size: 16px;">D-pad navigation and Escape/back behave like on glasses.</p>
-        <button type="button" class="nav-item focusable" data-action="demo-toast">Show toast</button>
+      <div class="content content-tips">
+        <div class="tip-block focusable" tabindex="0">
+          <p class="tip-one">Arrows · Enter · Esc</p>
+        </div>
+        <div class="tip-block focusable" tabindex="0">
+          <p class="tip-one">catalog.json → Reload hub</p>
+        </div>
+        <div class="tip-block focusable" tabindex="0">
+          <p class="tip-one">New URL → Meta AI Web apps</p>
+        </div>
+        <div class="tip-block focusable" tabindex="0">
+          <p class="tip-one">Glasses need HTTPS</p>
+        </div>
       </div>
+      <nav class="nav-bar">
+        <button type="button" class="nav-item focusable primary" data-action="open-hub-root">Hub home</button>
+      </nav>
     </div>
 
     <!-- Sensors + display lab -->
@@ -118,6 +141,62 @@
         <button type="button" class="nav-item focusable danger" data-action="stop-sensors">Stop IMU</button>
         <button type="button" class="nav-item focusable" data-action="refresh-location">GPS fix</button>
         <button type="button" class="nav-item focusable" data-action="toggle-simulate">Simulate desktop</button>
+      </nav>
+    </div>
+
+    <!-- Lightweight “3D” loaders (CSS/SVG — no WebGL bundle) -->
+    <div id="visual-lab" class="screen hidden">
+      <header class="header">
+        <button type="button" class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>3D loaders</h1>
+        <span class="header-meta">CSS / SVG</span>
+      </header>
+      <div class="content content-visual-lab">
+        <p class="text-muted viz-lab-intro">CSS/SVG motion · Replay animations ↓</p>
+        <div class="viz-grid">
+          <div class="viz-cell focusable" tabindex="0" data-action="replay-visual-loaders" aria-label="Replay loader animations">
+            <div class="viz-caption">Wire cube</div>
+            <div class="cube-view">
+              <div class="cube">
+                <div class="cube-face cube-front"></div>
+                <div class="cube-face cube-back"></div>
+                <div class="cube-face cube-right"></div>
+                <div class="cube-face cube-left"></div>
+                <div class="cube-face cube-top"></div>
+                <div class="cube-face cube-bottom"></div>
+              </div>
+            </div>
+          </div>
+          <div class="viz-cell focusable" tabindex="0" data-action="replay-visual-loaders">
+            <div class="viz-caption">Orbit dots</div>
+            <div class="orbit-view">
+              <div class="orbit-arm">
+                <span class="orbit-dot"></span>
+                <span class="orbit-dot orbit-delay-1"></span>
+                <span class="orbit-dot orbit-delay-2"></span>
+              </div>
+            </div>
+          </div>
+          <div class="viz-cell focusable" tabindex="0" data-action="replay-visual-loaders">
+            <div class="viz-caption">Prism</div>
+            <div class="prism-view">
+              <div class="prism-solid"></div>
+            </div>
+          </div>
+          <div class="viz-cell focusable" tabindex="0" data-action="replay-visual-loaders">
+            <div class="viz-caption">Wire iso</div>
+            <svg class="viz-wire-svg" viewBox="-52 -52 104 104" aria-hidden="true">
+              <g fill="none" stroke-width="2" stroke-linecap="round">
+                <path stroke="var(--accent-primary)" d="M0,-46 L44,26 L-44,26 Z"/>
+                <path stroke="var(--accent-secondary)" d="M0,46 L44,-26 L-44,-26 Z"/>
+                <path stroke="var(--text-secondary)" d="M0,-46 L0,46 M44,26 L44,-26 M-44,26 L-44,-26"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <nav class="nav-bar">
+        <button type="button" class="nav-item focusable primary" data-action="replay-visual-loaders">Replay motion</button>
       </nav>
     </div>
   </div>
