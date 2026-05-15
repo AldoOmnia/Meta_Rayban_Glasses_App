@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=600, height=600, initial-scale=1.0, user-scalable=no">
+  <title>Web Apps Hub</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Hub: catalog + entry points -->
+    <div id="hub" class="screen">
+      <header class="header">
+        <h1 id="hub-title">Web Apps Hub</h1>
+        <span class="header-meta" id="hub-status">Loading…</span>
+      </header>
+      <div class="content content-hub">
+        <p class="text-muted hub-intro">D-pad: arrows + Enter. External apps still use Meta AI → Web apps with each HTTPS URL.</p>
+        <div id="catalog-list" class="list-container hub-list" role="list"></div>
+      </div>
+      <nav class="nav-bar">
+        <button type="button" class="nav-item focusable primary" data-action="refresh-catalog">Reload catalog</button>
+      </nav>
+    </div>
+
+    <!-- External catalog entry: install instructions -->
+    <div id="catalog-detail" class="screen hidden">
+      <header class="header">
+        <button type="button" class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1 id="catalog-detail-title">App</h1>
+      </header>
+      <div class="content">
+        <p class="text-secondary" id="catalog-detail-desc" style="font-size: 15px; line-height: 1.35;"></p>
+        <div class="card">
+          <div class="card-subtitle">HTTPS URL</div>
+          <div class="card-value url-value" id="catalog-detail-url">—</div>
+        </div>
+        <p class="text-muted" style="font-size: 13px; line-height: 1.35;" id="catalog-detail-note"></p>
+      </div>
+    </div>
+
+    <!-- Built-in: starter flow -->
+    <div id="starter-home" class="screen hidden">
+      <header class="header">
+        <button type="button" class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Ray-Ban Starter</h1>
+        <span class="header-meta">Built-in</span>
+      </header>
+      <div class="content">
+        <div class="card focusable" tabindex="0" data-action="open-starter-detail">
+          <div class="card-title">Welcome</div>
+          <div class="card-subtitle">600×600 viewport, focus rings, dark additive-friendly UI.</div>
+        </div>
+        <p class="text-muted" style="font-size: 14px; line-height: 1.4;">Part of this hub install — no second URL.</p>
+      </div>
+      <nav class="nav-bar">
+        <button type="button" class="nav-item focusable primary" data-action="open-starter-detail">Next</button>
+      </nav>
+    </div>
+
+    <div id="starter-detail" class="screen hidden">
+      <header class="header">
+        <button type="button" class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Detail</h1>
+      </header>
+      <div class="content">
+        <p class="text-secondary" style="font-size: 16px;">D-pad navigation and Escape/back behave like on glasses.</p>
+        <button type="button" class="nav-item focusable" data-action="demo-toast">Show toast</button>
+      </div>
+    </div>
+
+    <!-- Sensors + display lab -->
+    <div id="demo" class="screen hidden">
+      <header class="header">
+        <button type="button" class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Sensors</h1>
+        <span class="header-meta" id="sensor-live-label">Off</span>
+      </header>
+      <div class="content content-demo">
+        <div class="demo-compact-grid">
+          <div class="compass-mini">
+            <div class="compass-mini-ring">
+              <div class="compass-mini-needle" id="compass-needle"></div>
+              <span class="compass-mini-n">N</span>
+            </div>
+            <div class="compass-mini-heading text-accent" id="compass-heading">—°</div>
+          </div>
+          <div class="level-mini">
+            <div class="level-mini-surface">
+              <div class="level-mini-bubble" id="level-bubble"></div>
+            </div>
+            <div class="level-mini-reading text-accent" id="level-reading">—°</div>
+          </div>
+        </div>
+        <div class="data-grid sensor-mini-grid">
+          <div class="card sensor-card">
+            <div class="card-subtitle">Accel |g|</div>
+            <div class="card-value sensor-num" id="sensor-mag">—</div>
+          </div>
+          <div class="card sensor-card">
+            <div class="card-subtitle">α β γ</div>
+            <div class="sensor-triple" id="orient-triple">—</div>
+          </div>
+          <div class="card sensor-card">
+            <div class="card-subtitle">GPS</div>
+            <div class="sensor-gps" id="geo-readout">Tap refresh</div>
+          </div>
+          <div class="card sensor-card">
+            <div class="card-subtitle">Display</div>
+            <div class="sensor-gps" id="display-readout">—</div>
+          </div>
+        </div>
+      </div>
+      <nav class="nav-bar nav-bar-wrap">
+        <button type="button" class="nav-item focusable primary" data-action="start-sensors">Start IMU</button>
+        <button type="button" class="nav-item focusable danger" data-action="stop-sensors">Stop IMU</button>
+        <button type="button" class="nav-item focusable" data-action="refresh-location">GPS fix</button>
+        <button type="button" class="nav-item focusable" data-action="toggle-simulate">Simulate desktop</button>
+      </nav>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

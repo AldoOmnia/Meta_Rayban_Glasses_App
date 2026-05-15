@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "hubName": "Web Apps Hub",
+  "apps": [
+    {
+      "id": "built-in-starter",
+      "name": "Ray-Ban Starter (built-in)",
+      "description": "Two-screen welcome flow bundled with this hub.",
+      "kind": "internal",
+      "internalScreen": "starter-home"
+    },
+    {
+      "id": "built-in-sensors",
+      "name": "Sensors & display lab",
+      "description": "IMU, heading/level UI, GPS from paired phone, viewport stats.",
+      "kind": "internal",
+      "internalScreen": "demo"
+    },
+    {
+      "id": "placeholder-external",
+      "name": "External app (example)",
+      "description": "Replace URL after deploy; add each HTTPS web app in Meta AI separately.",
+      "kind": "external",
+      "url": "https://example.com",
+      "setupNote": "Meta AI → Devices → Display Glasses → Web apps → Add web app"
+    }
+  ]
+}
