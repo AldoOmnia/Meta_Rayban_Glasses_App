@@ -10,6 +10,8 @@
   var PAD = 14;
   var BALL_SPEED = 5.2;
   var PADDLE_SPEED = 7.5;
+  /* One neural-band flick ≈ one keydown; nudge ~¾ paddle height per flick. */
+  var FLICK_STEP = 54;
 
   var canvas = document.getElementById('court');
   var ctx = canvas.getContext('2d');
@@ -83,6 +85,11 @@
 
   function clamp(v, lo, hi) {
     return Math.max(lo, Math.min(hi, v));
+  }
+
+  function nudgePaddle(direction) {
+    py += direction * FLICK_STEP;
+    py = clamp(py, 0, H - PH);
   }
 
   function paddleHit(paddleY) {
@@ -190,10 +197,12 @@
   document.addEventListener('keydown', function(e) {
     if (e.key === 'ArrowUp') {
       keys.up = true;
+      if (!e.repeat) nudgePaddle(-1);
       e.preventDefault();
     }
     if (e.key === 'ArrowDown') {
       keys.down = true;
+      if (!e.repeat) nudgePaddle(1);
       e.preventDefault();
     }
     if (e.key === 'Escape') {
@@ -232,7 +241,7 @@
   });
 
   draw();
-  showOverlay('You: left (cyan) · ↑ ↓ · First to ' + WIN, 'Play');
+  showOverlay('You: left (cyan) · flick ↑ ↓ · First to ' + WIN, 'Play');
 
   overlayBtn.focus();
 })();
