@@ -216,6 +216,10 @@
       }
       e.preventDefault();
     }
+    if (e.key === 'Enter' && !overlay.classList.contains('hidden')) {
+      overlayBtn.click();
+      e.preventDefault();
+    }
   });
 
   document.addEventListener('keyup', function(e) {

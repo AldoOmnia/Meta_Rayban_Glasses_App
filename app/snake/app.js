@@ -245,6 +245,12 @@
         }
         e.preventDefault();
         break;
+      case 'Enter':
+        if (!overlay.classList.contains('hidden')) {
+          overlayBtn.click();
+          e.preventDefault();
+        }
+        break;
       default:
         break;
     }
